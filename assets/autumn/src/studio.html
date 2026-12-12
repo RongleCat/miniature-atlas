@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>微缩取景台 · 秋日森林</title>
+<style>
+:root{color-scheme:light;--red:#a44425;--moss:#314a40;--rule:#c1b19488;--fawn:#806448}
+*{box-sizing:border-box}
+body{min-height:100svh;display:grid;align-items:center;margin:0;padding:2.6vh 4vw;background:#f5f1e6;color:#392e24;font:16px/1.6 "Songti SC","STSong","Noto Serif CJK SC",serif}
+main{width:min(1460px,100%);margin:auto}
+header,footer,section,div.row,label{display:flex;align-items:center;justify-content:space-between}
+header{padding:0 0 2vh;border-bottom:1px solid var(--rule)}
+h1{font-size:clamp(21px,2.4vw,36px);display:flex;align-items:center;margin:0;letter-spacing:.13em;font-weight:600}
+h1 i{font-size:12px;writing-mode:vertical-rl;letter-spacing:.1em;font-style:normal;line-height:1;padding:3px 2px;margin-left:9px;background:var(--red);color:ivory;box-shadow:0 0 0 1px #f8f5e9,0 0 0 2px var(--red);transform:rotate(5deg)}
+button{font:inherit;letter-spacing:.06em;cursor:pointer;background:none;border:0;color:var(--fawn);padding:7px 11px;border-radius:4px}
+button:hover,button:focus-visible,button[aria-pressed=true]{color:var(--red);background:#e8dcc5a6}
+#save{background:var(--moss);color:#fcf5df;padding:8px 17px;margin-left:11px}#save:hover{background:#45695b}
+section{gap:3.4%;margin:3.3vh 0}
+#board{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;flex:1;height:min(69vh,61vw);border-radius:3px}
+#board.drag{outline:1px dashed var(--red);outline-offset:6px}
+canvas{border-radius:3px;box-shadow:0 0 0 5px #fffcf2,0 7px 21px #59320b28;cursor:crosshair;touch-action:none;max-width:100%;max-height:100%;display:block}
+aside{width:clamp(220px,21vw,300px);font-size:15px}
+.controls{display:grid;gap:min(2vh,20px);padding:min(2vh,22px) 0}
+h2,h3{margin:0;font-size:18px;letter-spacing:.13em;font-weight:600;color:var(--moss)}
+h3{font-size:17px}
+label{flex-wrap:wrap;letter-spacing:.07em}
+output{font:14px Georgia,serif;color:var(--red);font-variant-numeric:tabular-nums;letter-spacing:.03em}
+input{width:100%;accent-color:var(--red);height:18px;margin:5px auto 0;cursor:pointer}
+input[hidden]{display:none}
+.row{border-bottom:1px solid var(--rule);padding-bottom:8px}
+.row button{font-size:14px;padding:5px 8px}
+footer{font-size:14px;color:var(--fawn);border-top:1px solid var(--rule);padding-top:1.7vh;gap:14px}
+#msg{margin:0}
+#compare{border:1px solid var(--rule);white-space:nowrap;padding:6px 16px}
+@media(max-width:840px),(max-aspect-ratio:1/1){
+ body{padding:15px 5vw;font-size:14px}section{display:block;margin:20px 0 7px}#board{height:min(52vh,64vw)}#board.portrait{height:min(54vh,115vw)}
+ aside{width:100%;margin-top:21px;font-size:14px}.controls{grid-template-columns:repeat(2,1fr);gap:9px 6vw;padding:12px 0}
+ footer{font-size:12px;padding-top:10px}h1 i{display:none}h1{font-size:19px}.row{padding-bottom:5px}h2,h3{font-size:16px}button,#save{padding:7px 6px}#save{margin-left:4px;padding:7px 10px}#compare{padding:5px 8px}
+}
+</style></head>
+<body><main>
+<header><h1>微缩取景台<i>拾秋</i></h1><div><input type="file" id="file" hidden accept="image/jpeg,image/png,image/webp,image/avif"><button id="open">换一张图</button><button id="save">保存画面</button></div></header>
+<section>
+<div id="board"><canvas id="view" aria-label="点击或拖动选择对焦位置"></canvas></div>
+<aside>
+<div class="row"><h2>移轴镜头</h2><button id="reset">恢复默认</button></div>
+<div class="controls">
+<label>焦点位置<output for="focus"></output><input type="range" id="focus" min="0" max="100" value="50"></label>
+<label>倾斜角度<output for="tilt"></output><input type="range" id="tilt" min="-24" max="24" value="8"></label>
+<label>清晰范围<output for="band"></output><input type="range" id="band" min="6" max="64" value="29"></label>
+<label>虚化强度<output for="blur"></output><input type="range" id="blur" min="0" max="165" value="100"></label>
+</div>
+<div class="row"><h3>浮云与投影</h3><button id="pause" aria-pressed="false">暂停飘动</button></div>
+<div class="controls">
+<label>云层浓度<output for="cloud"></output><input type="range" id="cloud" min="0" max="100" value="84"></label>
+<label>风速<output for="speed"></output><input type="range" id="speed" min="0" max="3" step=".1" value="1"></label>
+</div>
+</aside></section>
+<footer><p id="msg" role="status">拖入本地图片，轻点或拖动画面选择焦点。图片只在本机处理。</p><button id="compare" aria-pressed="false">查看原图</button></footer>
+</main><script>__SCRIPTS__</script></body></html>

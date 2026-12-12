@@ -1,0 +1,4 @@
+interface:
+  display_name: "微缩漫游图鉴"
+  short_description: "把城市地标和家乡照片做成跨场景的微缩互动旅程，也支持场馆导览"
+  default_prompt: "使用 $miniature-atlas 为我指定的地方做一段能自由探索的三段式微缩旅程，让沿途的互动影响终点。"

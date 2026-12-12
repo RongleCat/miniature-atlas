@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>微缩漫游</title><style>
+:root{--ink:#2a3935;--accent:#933e26;--paper:#f8f5ec;--border:#c9b895;--soft:#76624c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Songti SC",STSong,"Noto Serif CJK SC",serif}
+main{margin:auto;width:min(1500px,94vw);padding:2vh 0 3vh}
+header,footer,nav,.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header,footer{justify-content:space-between}
+h1{margin:0;font-size:clamp(22px,3vw,38px);letter-spacing:.13em;font-weight:600}
+h2{font-size:1.22em;margin:0 0 .2em;letter-spacing:.08em}
+p{margin:0;overflow-wrap:anywhere}
+button{color:inherit;cursor:pointer;background:none;border:none;font:inherit;letter-spacing:.06em;min-height:44px;padding:5px 13px;border-radius:3px}
+button:hover,button:focus-visible{color:var(--accent);background:#9a4b1912}
+button[aria-pressed=true],button[aria-current=true]{color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+small{color:var(--soft);letter-spacing:.08em}
+#proof{color:var(--accent);font-size:.85rem}
+#journey:not([hidden]){margin-top:1vh;display:flex;flex-wrap:wrap;gap:4px;align-items:center;border-top:1px solid var(--border);padding-top:5px}
+#chapters{display:flex;max-width:100%;overflow:auto;white-space:nowrap}
+#chapters button+button:before{content:'';display:inline-block;position:relative;left:-12px;bottom:.28em;background:var(--border);width:3px;height:3px;border-radius:50%}
+body.journey main{width:min(1120px,94vw);padding:1vh 0}
+body.journey #stage{margin:1.3vh 0}
+body.journey footer{margin-top:1.8vh;padding-top:1vh}
+body.journey header>div:first-child{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 1em}
+body.journey header>div:first-child small{font-size:.87rem}
+#source:empty{display:none}
+#tour{margin-left:auto;color:var(--accent)}
+#stage{margin:1.7vh 0;display:grid;place-items:center;max-width:100%}
+#art{aspect-ratio:1;max-width:100%;display:block;box-shadow:0 0 0 5px #fffcf7,0 9px 24px #4c322427;border-radius:4px;touch-action:none;cursor:grab}
+#art:active{cursor:grabbing}
+footer{align-items:start;flex-wrap:nowrap;gap:4vw;margin-top:2.4vh;border-top:1px solid var(--border);padding-top:1.4vh}
+article{flex:1;max-width:40em}nav{max-width:50%;align-content:start;gap:4px}
+nav button{font-size:.97em}
+#source{font:13px/1.5 system-ui,sans-serif;color:var(--soft);margin-top:10px;white-space:pre-line}
+body.guide{font-family:system-ui,sans-serif}
+@media(max-width:780px){
+main{padding:10px 0 15px}footer{flex-direction:column-reverse;gap:12px}nav{max-width:100%}
+#art{border-radius:2px}button{padding:4px 9px}.tools{gap:0}header{gap:2px}.tools button,nav button,#journey button{font-size:14px}
+#chapters button+button:before{left:-8px}
+}
+</style>
+</head>
+<body><main>
+<header><div><h1 id="title"></h1><small id="sub"></small></div>
+<div class="tools"><button id="tilt">移轴</button><button id="pins">标记</button><button id="pause">暂停</button><button id="fit">全景</button></div></header>
+<div id="proof"></div>
+<div id="journey" hidden><div id="chapters" role="group" aria-label="沿途场景"></div><button id="tour" aria-pressed="false">自动漫游</button></div>
+<div id="stage"><canvas id="art" aria-label="拖动画面或使用景物列表探索"></canvas></div>
+<footer><article aria-live="polite"><h2 id="name"></h2><p id="copy"></p><p id="source"></p></article><nav id="places" aria-label="景物列表"></nav></footer>
+</main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>/*LOGIC*/</script></body></html>

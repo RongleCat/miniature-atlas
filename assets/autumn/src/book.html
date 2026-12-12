@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf7ef">
+<title>秋日森林 · 沿溪拾秋</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<canvas id="page" aria-hidden="true"></canvas>
+<main id="book">
+<section id="scene" aria-label="可上下拖动、点击探索的秋日森林画卷">
+ <div id="land" role="application" tabindex="0" aria-label="上下拖动画卷，轻点树林惊飞小鸟。按上、下方向键漫游，按空格暂停，按 T 切换移轴，按 H 打开拾秋手记。">
+ <canvas id="base"></canvas><canvas id="live" hidden aria-hidden="true"></canvas>
+ <div id="focuspin" hidden aria-hidden="true"><i></i></div>
+ </div>
+ <div id="opening">沿 溪 入 林</div>
+</section>
+<nav id="rail" aria-label="漫游至"><div id="route"></div></nav>
+<aside id="tools" aria-label="画卷控制"></aside>
+<footer>
+ <div id="title"><span class="sprig" aria-hidden="true"></span><h1>秋日森林</h1><span class="seal">拾秋</span><span class="sprig after" aria-hidden="true"></span></div>
+ <p id="line" aria-live="polite">上下拖动画卷，轻点树梢惊飞喜鹊。</p>
+ <div id="bottom">
+ <div id="departure">
+ <button id="send" type="button">寄一叶秋色</button>
+ <button id="move" type="button" title="沿溪自动漫游，触碰画卷即可接管"></button>
+ </div>
+ <button id="journal" type="button" aria-haspopup="dialog"></button>
+ </div>
+</footer>
+</main>
+<dialog id="notes" aria-labelledby="note-title">
+ <div class="head"><div><small>沿 溪 漫 游</small><h2 id="note-title">拾秋手记</h2></div><button id="close" aria-label="合上手记"></button></div>
+ <p id="progress"></p><div id="stamps"></div>
+ <div class="endline"><button id="free">回到林间</button><span>点选手记里的图案，去画里找一找。</span></div>
+</dialog>
+<script>__SCRIPTS__</script>
+</body></html>
